@@ -18,7 +18,7 @@ import static OOSE_Final_Project.Blog.util.SecurityUtil.JWT_ALGORITHM;
 
 @Configuration
 public class JwtConfig {
-    @Value("${secrect-key}")
+    @Value("${secret-key}")
     private String jwtKey;
 
     @Value("${jwt.access-token-valid-in-seconds}")

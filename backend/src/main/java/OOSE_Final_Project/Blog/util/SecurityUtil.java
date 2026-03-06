@@ -35,7 +35,7 @@ public class SecurityUtil {
     @Autowired
     private JwtDecoder jwtDecoder;
 
-    @Value("${secrect-key}")
+    @Value("${secret-key}")
     private String jwtKey;
 
     @Value("${jwt.access-token-valid-in-seconds}")

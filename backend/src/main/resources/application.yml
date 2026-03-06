@@ -1,0 +1,86 @@
+project:
+  upload-file:
+    base-uri: ${PROJECT_UPLOAD_FILE_BASE_URI}
+    base-preview-uri: previews/
+secret-key: ${SECRET_KEY}
+jwt:
+  access-token-valid-in-seconds: 1800
+  refresh-token-valid-in-seconds: 86400
+server:
+  port: 8080
+logging:
+  level:
+    root: info
+spring:
+  application:
+    name: Blog
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  ai:
+    # Groq (FREE!) - OpenAI-compatible API, cực nhanh
+    # Lấy API key tại: https://console.groq.com
+    openai:
+      api-key: ${GROQ_KEY}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: llama-3.3-70b-versatile  # FREE: 6000 tokens/min, 14400 req/ngày
+          temperature: 0.7
+
+
+    
+    # OpenAI - COMMENTED OUT
+    # openai:
+    #   api-key: ${OPENAI_API_KEY}
+    #   chat:
+    #     options:
+    #       model: gpt-4o-mini
+    #       temperature: 0.7
+    #       max-tokens: 1000
+    
+    # Uncomment nếu dùng Ollama (local, FREE)
+    # ollama:
+    #   base-url: http://localhost:11434
+    #   chat:
+    #     options:
+    #       model: llama2  # hoặc mistral, codellama
+    #       temperature: 0.7
+
+  mail:
+    default-encoding: UTF-8
+    host: smtp.gmail.com
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    port: 587
+    protocol: smtp
+    test-connection: false
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 323100414451-eq0v1vtngn4hsesi3livabh65tlf9vqo.apps.googleusercontent.com
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${BACK_END_URL}/login/oauth2/code/google
+            scope: profile,email
+
+
+FRONT_END_URL: ${FRONT_END_URL}
+BACK_END_URL: ${BACK_END_URL}
+
+cloudinary:
+  cloud_name: ${CLOUDINARY_NAME}
+  api_key: ${CLOUDINARY_KEY}
+  api_secret: ${CLOUDINARY_SECRET}

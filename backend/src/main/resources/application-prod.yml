@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DATA_SOURCE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  config:
+    activate:
+      on-profile: prod
+    import: optional:file:.env.prod[.properties]
+server:
+  port: ${PORT}
